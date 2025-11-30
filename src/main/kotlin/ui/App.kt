@@ -36,24 +36,28 @@ fun App(
                 NavHost(
                     navigator = navigator,
                     navTransition = NavTransition(),
-                    initialRoute = "/home"
+                    initialRoute = "/home",
+                    modifier = Modifier.padding(innerPadding)
                 ){
                     scene("/home") {
                         Box(
                             modifier = Modifier
-                                .fillMaxSize()
-                                .padding(innerPadding),
+                                .fillMaxSize(),
                             contentAlignment = Alignment.Center
                         ){
-                            HomeScreen()
+                            HomeScreen(
+                                onNavigateToCurrent = { navigator.navigate("/current") },
+                                onNavigateToVoltage = { navigator.navigate("/voltage") },
+                                onNavigateToPower = { navigator.navigate("/power") },
+                                onNavigateToResistance = { navigator.navigate("/resistance") }
+                            )
                         }
                     }
 
                     scene("/current") {
                         Box(
                             modifier = Modifier
-                                .fillMaxSize()
-                                .padding(innerPadding),
+                                .fillMaxSize(),
                             contentAlignment = Alignment.Center
                         ){
                             CalculateCurrent(
@@ -65,8 +69,7 @@ fun App(
                     scene("/power") {
                         Box(
                             modifier = Modifier
-                                .fillMaxSize()
-                                .padding(innerPadding),
+                                .fillMaxSize(),
                             contentAlignment = Alignment.Center
                         ){
                             CalculatePower()
@@ -76,8 +79,7 @@ fun App(
                     scene("/resistance") {
                         Box(
                             modifier = Modifier
-                                .fillMaxSize()
-                                .padding(innerPadding),
+                                .fillMaxSize(),
                             contentAlignment = Alignment.Center
                         ){
                             CalculateResistance()

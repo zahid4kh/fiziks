@@ -23,6 +23,7 @@ import ui.screens.HomeScreen
 import vm.CurrentViewModel
 
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 @Preview
 fun App(
@@ -35,7 +36,7 @@ fun App(
         AppTheme(darkTheme = uiState.darkMode) {
             val navigator = rememberNavigator()
             Scaffold(
-                topBar = {}
+                topBar = {},
             ){ innerPadding ->
                 NavHost(
                     navigator = navigator,
@@ -45,8 +46,7 @@ fun App(
                 ){
                     scene("/home") {
                         Box(
-                            modifier = Modifier
-                                .fillMaxSize(),
+                            modifier = Modifier.fillMaxSize(),
                             contentAlignment = Alignment.Center
                         ){
                             HomeScreen(
@@ -60,21 +60,19 @@ fun App(
 
                     scene("/current") {
                         Box(
-                            modifier = Modifier
-                                .fillMaxSize(),
-                            contentAlignment = Alignment.Center
+                            modifier = Modifier.fillMaxSize()
                         ){
                             CalculateCurrent(
-                                viewModel, currentUiState
+                                viewModel = viewModel,
+                                uiState = currentUiState,
+                                onNavigateBackHome = { navigator.goBack() }
                             )
                         }
                     }
 
                     scene("/power") {
                         Box(
-                            modifier = Modifier
-                                .fillMaxSize(),
-                            contentAlignment = Alignment.Center
+                            modifier = Modifier.fillMaxSize()
                         ){
                             CalculatePower()
                         }
@@ -82,9 +80,7 @@ fun App(
 
                     scene("/resistance") {
                         Box(
-                            modifier = Modifier
-                                .fillMaxSize(),
-                            contentAlignment = Alignment.Center
+                            modifier = Modifier.fillMaxSize()
                         ){
                             CalculateResistance()
                         }

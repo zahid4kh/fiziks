@@ -29,12 +29,13 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import vm.CurrentViewModel
 import vm.MainViewModel
 
 @Composable
 fun CalculateCurrent(
-    viewModel: MainViewModel,
-    uiState: MainViewModel.UiState
+    viewModel: CurrentViewModel,
+    uiState: CurrentViewModel.CurrentUiState
 ){
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(10.dp)

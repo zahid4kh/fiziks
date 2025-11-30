@@ -12,14 +12,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import theme.AppTheme
+import vm.CurrentViewModel
 
 
 @Composable
 @Preview
 fun App(
-    viewModel: MainViewModel
+    viewModel: CurrentViewModel,
+    mainViewModel: MainViewModel
 ) {
-    val uiState by viewModel.uiState.collectAsState()
+    val currentUiState by viewModel.currentUiState.collectAsState()
+    val uiState by mainViewModel.uiState.collectAsState()
     AppTheme(darkTheme = uiState.darkMode) {
         Scaffold(
             topBar = {}
@@ -30,7 +33,7 @@ fun App(
                     .padding(innerPadding),
                 contentAlignment = Alignment.Center
             ){
-                CalculateCurrent(viewModel, uiState)
+                CalculateCurrent(viewModel, currentUiState)
             }
         }
     }

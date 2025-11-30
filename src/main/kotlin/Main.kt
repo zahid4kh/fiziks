@@ -12,6 +12,7 @@ import org.koin.java.KoinJavaComponent.getKoin
 import fiziks.resources.*
 import org.jetbrains.compose.resources.painterResource
 import ui.App
+import vm.CurrentViewModel
 import vm.MainViewModel
 
 
@@ -21,7 +22,9 @@ fun main() {
     }
 
     application {
-        val viewModel = getKoin().get<MainViewModel>()
+        val mainViewModel = getKoin().get<MainViewModel>()
+        val currentViewModel = getKoin().get<CurrentViewModel>()
+
         val windowState = rememberWindowState(size = DpSize(800.dp, 600.dp))
 
         Window(
@@ -35,7 +38,8 @@ fun main() {
 
             AppTheme {
                 App(
-                    viewModel = viewModel
+                    viewModel = currentViewModel,
+                    mainViewModel = mainViewModel
                 )
             }
         }

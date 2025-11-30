@@ -1,4 +1,4 @@
-package ui
+package ui.screens
 
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background

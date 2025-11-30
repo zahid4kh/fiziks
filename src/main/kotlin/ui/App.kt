@@ -16,6 +16,10 @@ import moe.tlaster.precompose.navigation.NavHost
 import moe.tlaster.precompose.navigation.rememberNavigator
 import moe.tlaster.precompose.navigation.transition.NavTransition
 import theme.AppTheme
+import ui.screens.CalculateCurrent
+import ui.screens.CalculatePower
+import ui.screens.CalculateResistance
+import ui.screens.HomeScreen
 import vm.CurrentViewModel
 
 

@@ -11,6 +11,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import moe.tlaster.precompose.PreComposeApp
+import moe.tlaster.precompose.navigation.NavHost
+import moe.tlaster.precompose.navigation.rememberNavigator
+import moe.tlaster.precompose.navigation.transition.NavTransition
 import theme.AppTheme
 import vm.CurrentViewModel
 
@@ -23,17 +27,63 @@ fun App(
 ) {
     val currentUiState by viewModel.currentUiState.collectAsState()
     val uiState by mainViewModel.uiState.collectAsState()
-    AppTheme(darkTheme = uiState.darkMode) {
-        Scaffold(
-            topBar = {}
-        ){ innerPadding ->
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-                contentAlignment = Alignment.Center
-            ){
-                CalculateCurrent(viewModel, currentUiState)
+    PreComposeApp {
+        AppTheme(darkTheme = uiState.darkMode) {
+            val navigator = rememberNavigator()
+            Scaffold(
+                topBar = {}
+            ){ innerPadding ->
+                NavHost(
+                    navigator = navigator,
+                    navTransition = NavTransition(),
+                    initialRoute = "/home"
+                ){
+                    scene("/home") {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(innerPadding),
+                            contentAlignment = Alignment.Center
+                        ){
+                            HomeScreen()
+                        }
+                    }
+
+                    scene("/current") {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(innerPadding),
+                            contentAlignment = Alignment.Center
+                        ){
+                            CalculateCurrent(
+                                viewModel, currentUiState
+                            )
+                        }
+                    }
+
+                    scene("/power") {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(innerPadding),
+                            contentAlignment = Alignment.Center
+                        ){
+                            CalculatePower()
+                        }
+                    }
+
+                    scene("/resistance") {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(innerPadding),
+                            contentAlignment = Alignment.Center
+                        ){
+                            CalculateResistance()
+                        }
+                    }
+                }
             }
         }
     }

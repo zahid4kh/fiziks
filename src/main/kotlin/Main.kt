@@ -10,6 +10,7 @@ import java.awt.Dimension
 import org.koin.core.context.startKoin
 import org.koin.java.KoinJavaComponent.getKoin
 import fiziks.resources.*
+import moe.tlaster.precompose.ProvidePreComposeLocals
 import org.jetbrains.compose.resources.painterResource
 import ui.App
 import vm.CurrentViewModel
@@ -36,7 +37,7 @@ fun main() {
         ) {
             window.minimumSize = Dimension(800, 600)
 
-            AppTheme {
+            ProvidePreComposeLocals {
                 App(
                     viewModel = currentViewModel,
                     mainViewModel = mainViewModel

@@ -46,8 +46,8 @@ class ResistanceViewModel: ViewModel() {
         _resistanceUiState.update { it.copy(voltage = v.toFloat()) }
     }
 
-    fun onResistanceChanged(r: String){
-        _resistanceUiState.update { it.copy(resistance = r.toFloat()) }
+    fun onCurrentChanged(c: String){
+        _resistanceUiState.update { it.copy(current = c.toFloat()) }
     }
 
     fun onPowerChanged(p: String){

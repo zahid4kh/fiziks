@@ -21,16 +21,19 @@ import ui.screens.CalculatePower
 import ui.screens.CalculateResistance
 import ui.screens.HomeScreen
 import vm.CurrentViewModel
+import vm.ResistanceViewModel
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 @Preview
 fun App(
-    viewModel: CurrentViewModel,
-    mainViewModel: MainViewModel
+    currentViewModel: CurrentViewModel,
+    mainViewModel: MainViewModel,
+    resistanceViewModel: ResistanceViewModel
 ) {
-    val currentUiState by viewModel.currentUiState.collectAsState()
+    val currentUiState by currentViewModel.currentUiState.collectAsState()
+    val resistanceUiState by resistanceViewModel.resistanceUiState.collectAsState()
     val uiState by mainViewModel.uiState.collectAsState()
     PreComposeApp {
         AppTheme(darkTheme = uiState.darkMode) {
@@ -63,7 +66,7 @@ fun App(
                             modifier = Modifier.fillMaxSize()
                         ){
                             CalculateCurrent(
-                                viewModel = viewModel,
+                                viewModel = currentViewModel,
                                 uiState = currentUiState,
                                 onNavigateBackHome = { navigator.goBack() }
                             )
@@ -82,7 +85,11 @@ fun App(
                         Box(
                             modifier = Modifier.fillMaxSize()
                         ){
-                            CalculateResistance()
+                            CalculateResistance(
+                                viewModel = resistanceViewModel,
+                                uiState = resistanceUiState,
+                                onNavigateBackHome = { navigator.goBack() }
+                            )
                         }
                     }
                 }

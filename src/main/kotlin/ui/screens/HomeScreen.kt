@@ -57,23 +57,6 @@ fun HomeScreen(
             OutlinedCard(
                 modifier = Modifier
                     .clip(MaterialTheme.shapes.medium)
-                    .clickable(onClick = { onNavigateToVoltage() })
-                    .pointerHoverIcon(PointerIcon.Hand)
-                    .animateItem(placementSpec = spring())
-            ) {
-                Text(
-                    text = "Voltage",
-                    fontFamily = getJetbrainsMonoFamily(),
-                    style = MaterialTheme.typography.headlineLarge,
-                    modifier = Modifier.padding(10.dp)
-                )
-            }
-        }
-
-        item {
-            OutlinedCard(
-                modifier = Modifier
-                    .clip(MaterialTheme.shapes.medium)
                     .clickable(onClick = { onNavigateToPower() })
                     .pointerHoverIcon(PointerIcon.Hand)
                     .animateItem(placementSpec = spring())

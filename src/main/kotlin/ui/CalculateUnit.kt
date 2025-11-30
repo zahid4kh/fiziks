@@ -22,10 +22,9 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
-fun CalculateCurrentItem(
+fun CalculateUnit(
     calculationMethod: String,
     inputUnit1: String,
     inputUnit2: String,
